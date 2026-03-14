@@ -1,0 +1,147 @@
+<!DOCTYPE html><html>
+<head>
+<title>devilhackerwingo30sec.com</title><style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+#game{display:none;}
+
+button{
+padding:12px 30px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:8px;
+}
+
+.big{background:green;color:white;}
+.small{background:red;color:white;}
+
+table{
+margin:auto;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid white;
+padding:8px 15px;
+}
+
+#timer{
+font-size:28px;
+margin:10px;
+}
+
+#period{
+font-size:20px;
+margin:10px;
+}
+</style></head><body><div id="login">
+<h2>Enter Password</h2>
+<input type="password" id="pass">
+<br><br>
+<button onclick="login()">Enter</button>
+<p id="msg"></p>
+</div><div id="game"><h1>devilhackerwingo30sec.com</h1><div id="period">Period: 1000</div>
+<div id="timer">30</div><button class="big" onclick="bet('Big')">BIG</button>
+<button class="small" onclick="bet('Small')">SMALL</button>
+
+<h3 id="result"></h3><h2>History</h2><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Number</th>
+<th>Result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="history"></tbody>
+</table></div><script>
+
+let password="DEVILVIP07";
+let choice="";
+let time=30;
+let period=1000;
+let history=[];
+
+function login(){
+
+let p=document.getElementById("pass").value;
+
+if(p===password){
+document.getElementById("login").style.display="none";
+document.getElementById("game").style.display="block";
+}else{
+document.getElementById("msg").innerHTML="@DEVILZONE99 key to buy";
+}
+
+}
+
+function bet(x){
+choice=x;
+}
+
+setInterval(function(){
+
+time--;
+document.getElementById("timer").innerHTML=time;
+
+if(time==0){
+
+let num=Math.floor(Math.random()*10);
+let res=(num>=5)?"Big":"Small";
+
+let status=(choice==res)?"Win":"Loss";
+
+document.getElementById("result").innerHTML=
+"Number: "+num+" | "+res+" | "+status;
+
+history.unshift({
+period:period,
+num:num,
+res:res,
+status:status
+});
+
+if(history.length>10){
+history.pop();
+}
+
+updateHistory();
+
+period++;
+time=30;
+choice="";
+
+document.getElementById("period").innerHTML="Period: "+period;
+
+}
+
+},1000);
+
+function updateHistory(){
+
+let html="";
+
+for(let i=0;i<history.length;i++){
+
+html+="<tr>"+
+"<td>"+history[i].period+"</td>"+
+"<td>"+history[i].num+"</td>"+
+"<td>"+history[i].res+"</td>"+
+"<td>"+history[i].status+"</td>"+
+"</tr>";
+
+}
+
+document.getElementById("history").innerHTML=html;
+
+}
+
+</script></body>
+</html>
